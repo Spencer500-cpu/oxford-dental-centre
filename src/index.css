@@ -13,53 +13,101 @@ html {
 }
 
 body {
-  @apply m-0 bg-white font-sans text-slate-800;
+  @apply m-0 font-sans text-[#123B66];
+  background-color: #F3EFE5;
 }
 
+/* Main page container */
 .container-shell {
   @apply mx-auto w-[calc(100%-40px)] max-w-[1160px];
 }
 
+/* Section spacing */
 .section-pad {
   @apply py-16 md:py-[88px];
 }
 
+/* Small section labels */
 .eyebrow {
-  @apply text-[11px] font-bold uppercase tracking-[0.22em] text-[#B89625];
+  @apply text-[11px] font-bold uppercase tracking-[0.22em];
+  color: #B89625;
 }
 
+/* Main section headings */
 .section-title {
-  @apply mt-3 font-serif text-3xl leading-tight text-[#123B66] md:text-5xl;
+  @apply mt-3 font-serif text-3xl leading-tight md:text-5xl;
+  color: #123B66;
 }
 
+/* Navigation links */
 .nav-link {
-  @apply text-[13px] font-semibold text-[#123B66] transition-colors duration-200 hover:text-[#D4AF37];
+  @apply text-[13px] font-semibold transition-colors duration-200;
+  color: #123B66;
+}
+
+.nav-link:hover {
+  color: #B89625;
 }
 
 .nav-active {
-  @apply text-[#D4AF37];
+  color: #B89625;
 }
 
+/* Primary gold/navy button */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-[#123B66] bg-[#123B66] px-5 py-3.5 text-[13px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B2948];
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full border px-5 py-3.5 text-[13px] font-bold transition-all duration-200;
+  border-color: #123B66;
+  background-color: #123B66;
+  color: #F3EFE5;
 }
 
+.btn-primary:hover {
+  @apply -translate-y-0.5;
+  border-color: #D4AF37;
+  background-color: #D4AF37;
+  color: #123B66;
+}
+
+/* Secondary button */
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-[#D4AF37] bg-white px-5 py-3.5 text-[13px] font-bold text-[#123B66] transition-colors hover:bg-[#D4AF37];
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full border px-5 py-3.5 text-[13px] font-bold transition-colors;
+  border-color: #D4AF37;
+  background-color: #F3EFE5;
+  color: #123B66;
 }
 
+.btn-secondary:hover {
+  background-color: #D4AF37;
+}
+
+/* Light button */
 .btn-light {
-  @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3.5 text-[13px] font-bold text-[#123B66] transition-colors hover:bg-[#D4AF37];
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-[13px] font-bold transition-colors;
+  background-color: #F3EFE5;
+  color: #123B66;
 }
 
+.btn-light:hover {
+  background-color: #D4AF37;
+}
+
+/* Text links */
 .text-link {
-  @apply inline-flex items-center gap-2 text-sm font-bold text-[#B89625] hover:text-[#123B66];
+  @apply inline-flex items-center gap-2 text-sm font-bold transition-colors;
+  color: #B89625;
 }
 
+.text-link:hover {
+  color: #123B66;
+}
+
+/* Footer headings */
 .footer-heading {
-  @apply font-serif text-[21px] font-semibold text-[#D4AF37];
+  @apply font-serif text-[21px] font-semibold;
+  color: #D4AF37;
 }
 
+/* Mobile layout */
 @media (max-width: 640px) {
   .container-shell {
     @apply w-[calc(100%-32px)];
