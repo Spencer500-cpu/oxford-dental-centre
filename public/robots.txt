@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oxforddentalcentre.co.uk/sitemap.xml

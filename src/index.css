@@ -1,0 +1,67 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply m-0 bg-white font-sans text-slate-800;
+}
+
+.container-shell {
+  @apply mx-auto w-[calc(100%-40px)] max-w-[1160px];
+}
+
+.section-pad {
+  @apply py-16 md:py-[88px];
+}
+
+.eyebrow {
+  @apply text-[11px] font-bold uppercase tracking-[0.22em] text-[#B89625];
+}
+
+.section-title {
+  @apply mt-3 font-serif text-3xl leading-tight text-[#123B66] md:text-5xl;
+}
+
+.nav-link {
+  @apply text-[13px] font-semibold text-[#123B66] transition-colors duration-200 hover:text-[#D4AF37];
+}
+
+.nav-active {
+  @apply text-[#D4AF37];
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-[#123B66] bg-[#123B66] px-5 py-3.5 text-[13px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0B2948];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-[#D4AF37] bg-white px-5 py-3.5 text-[13px] font-bold text-[#123B66] transition-colors hover:bg-[#D4AF37];
+}
+
+.btn-light {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3.5 text-[13px] font-bold text-[#123B66] transition-colors hover:bg-[#D4AF37];
+}
+
+.text-link {
+  @apply inline-flex items-center gap-2 text-sm font-bold text-[#B89625] hover:text-[#123B66];
+}
+
+.footer-heading {
+  @apply font-serif text-[21px] font-semibold text-[#D4AF37];
+}
+
+@media (max-width: 640px) {
+  .container-shell {
+    @apply w-[calc(100%-32px)];
+  }
+}
