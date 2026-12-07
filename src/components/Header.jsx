@@ -58,21 +58,15 @@ export default function Header() {
         <Link
           to="/"
           onClick={closeMenus}
-          className="group flex min-w-0 shrink items-center gap-2.5"
+          className="flex shrink-0 items-center"
         >
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#D4AF37]/60 bg-[#123B66] font-display text-2xl text-[#D4AF37] transition-transform group-hover:-rotate-3 sm:h-12 sm:w-12">
-            O
-          </span>
-
-          <span className="min-w-0 leading-tight">
-            <strong className="block truncate font-display text-[15px] text-[#123B66] sm:text-[21px] lg:text-[23px]">
-              Oxford Dental Centre
-            </strong>
-
-            <small className="mt-1 block text-[6px] font-bold uppercase tracking-[0.14em] text-[#B89625] sm:text-[8px] sm:tracking-[0.24em]">
-              PERSONAL CARE. HEALTHY SMILES.
-            </small>
-          </span>
+          <img
+            src="/images/oxford-dental-centre-logo.svg"
+            alt="Oxford Dental Centre — Personal care. Healthy smiles."
+            width="400"
+            height="82"
+            className="h-12 w-[220px] object-contain sm:h-[54px] sm:w-[260px] lg:h-[58px] lg:w-[280px]"
+          />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
