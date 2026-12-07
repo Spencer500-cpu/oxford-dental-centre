@@ -1,23 +1,17 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ShieldCheck, HeartHandshake } from 'lucide-react'
+import { ArrowRight, ShieldCheck, HeartHandshake } from 'lucide-react'
 import SEO from '../components/SEO'
 import ServiceCard from '../components/ServiceCard'
 import { services, practice } from '../data'
 
+const featuredServicePaths = new Set([
+  '/dental-emergencies',
+  '/general-dentistry',
+  '/cosmetic-treatments',
+  '/dental-implants',
+])
+
 export default function Home() {
-  const servicesTrackRef = useRef(null)
-
-  const scrollServices = (direction) => {
-    const track = servicesTrackRef.current
-    const firstCard = track?.querySelector('article')
-    if (!track || !firstCard) return
-
-    const cardWidth = firstCard.getBoundingClientRect().width
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
-    track.scrollBy({ left: direction * (cardWidth + gap), behavior: 'smooth' })
-  }
-
   return <>
     <SEO title="Oxford Dental Centre | Dentist in Oxford" description="Looking for a dentist in Oxford? Oxford Dental Centre offers personalised general, restorative and cosmetic dental care. Contact the practice to enquire."/>
 
@@ -96,54 +90,21 @@ export default function Home() {
       <div><p className="eyebrow">WELCOME TO OUR PRACTICE</p><h2 className="section-title">Confident smiles, thoughtful dentistry.</h2></div>
       <div><p className="text-base leading-8 text-slate-600">At Oxford Dental Centre, we are committed to high-quality dental care in a comfortable and welcoming environment. Our services include routine check-ups, dental implants, white fillings, teeth whitening, composite bonding and wisdom teeth extractions.</p><Link to="/about-us" className="text-link mt-5">Discover Oxford Dental Centre <ArrowRight size={16}/></Link></div>
     </div></section>
-    <section className="section-pad overflow-hidden bg-mint/60">
+    <section className="section-pad bg-mint/60">
       <div className="container-shell">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">OUR DENTAL SERVICES</p>
           <h2 className="section-title">Care for every stage of your smile</h2>
           <p className="mt-4 leading-7 text-slate-600">Explore our services and find out how we can help you make informed decisions about your dental health.</p>
         </div>
-
-        <div className="mt-8 flex items-center justify-between gap-4">
-          <p className="text-xs font-medium text-slate-500 sm:text-sm">Swipe or use the arrows to explore</p>
-          <div className="flex shrink-0 gap-2">
-            <button
-              type="button"
-              onClick={() => scrollServices(-1)}
-              aria-label="Previous dental services"
-              className="grid h-11 w-11 place-items-center rounded-full border border-[#123B66]/20 bg-white text-[#123B66] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123B66]"
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollServices(1)}
-              aria-label="Next dental services"
-              className="grid h-11 w-11 place-items-center rounded-full border border-[#123B66]/20 bg-white text-[#123B66] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123B66]"
-            >
-              <ArrowRight size={18} />
-            </button>
-          </div>
-        </div>
-
-        <div
-          id="home-services-carousel"
-          ref={servicesTrackRef}
-          role="region"
-          aria-label="Dental services carousel"
-          tabIndex={0}
-          className="mt-5 grid auto-cols-[88%] grid-flow-col gap-5 overflow-x-auto overscroll-x-contain pb-5 snap-x snap-mandatory scroll-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123B66] sm:auto-cols-[48%] lg:auto-cols-[32%]"
-        >
-          {services.map(service => (
-            <div key={service.path} className="snap-start">
-              <ServiceCard service={service} />
-            </div>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {services.filter(service => featuredServicePaths.has(service.path)).map(service => (
+            <ServiceCard key={service.path} service={service} />
           ))}
         </div>
-
-        <div className="mt-5 text-center">
-          <Link to="/services" className="inline-flex items-center gap-2 text-sm font-bold text-teal transition-colors hover:text-[#123B66]">
-            View all dental services <ArrowRight size={16} />
+        <div className="mt-8 text-center">
+          <Link to="/services" className="btn-primary">
+            View all {services.length} dental services <ArrowRight size={16} />
           </Link>
         </div>
       </div>
