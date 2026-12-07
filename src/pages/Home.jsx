@@ -1,10 +1,23 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ShieldCheck, HeartHandshake } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ShieldCheck, HeartHandshake } from 'lucide-react'
 import SEO from '../components/SEO'
 import ServiceCard from '../components/ServiceCard'
 import { services, practice } from '../data'
 
 export default function Home() {
+  const servicesTrackRef = useRef(null)
+
+  const scrollServices = (direction) => {
+    const track = servicesTrackRef.current
+    const firstCard = track?.querySelector('article')
+    if (!track || !firstCard) return
+
+    const cardWidth = firstCard.getBoundingClientRect().width
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
+    track.scrollBy({ left: direction * (cardWidth + gap), behavior: 'smooth' })
+  }
+
   return <>
     <SEO title="Oxford Dental Centre | Dentist in Oxford" description="Looking for a dentist in Oxford? Oxford Dental Centre offers personalised general, restorative and cosmetic dental care. Contact the practice to enquire."/>
 
@@ -83,7 +96,58 @@ export default function Home() {
       <div><p className="eyebrow">WELCOME TO OUR PRACTICE</p><h2 className="section-title">Confident smiles, thoughtful dentistry.</h2></div>
       <div><p className="text-base leading-8 text-slate-600">At Oxford Dental Centre, we are committed to high-quality dental care in a comfortable and welcoming environment. Our services include routine check-ups, dental implants, white fillings, teeth whitening, composite bonding and wisdom teeth extractions.</p><Link to="/about-us" className="text-link mt-5">Discover Oxford Dental Centre <ArrowRight size={16}/></Link></div>
     </div></section>
-    <section className="section-pad bg-mint/60"><div className="container-shell"><div className="mx-auto max-w-2xl text-center"><p className="eyebrow">OUR DENTAL SERVICES</p><h2 className="section-title">Care for every stage of your smile</h2><p className="mt-4 leading-7 text-slate-600">Explore our services and find out how we can help you make informed decisions about your dental health.</p></div><div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{services.map(s => <ServiceCard key={s.path} service={s}/>)}</div></div></section>
+    <section className="section-pad overflow-hidden bg-mint/60">
+      <div className="container-shell">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">OUR DENTAL SERVICES</p>
+          <h2 className="section-title">Care for every stage of your smile</h2>
+          <p className="mt-4 leading-7 text-slate-600">Explore our services and find out how we can help you make informed decisions about your dental health.</p>
+        </div>
+
+        <div className="mt-8 flex items-center justify-between gap-4">
+          <p className="text-xs font-medium text-slate-500 sm:text-sm">Swipe or use the arrows to explore</p>
+          <div className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              onClick={() => scrollServices(-1)}
+              aria-label="Previous dental services"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#123B66]/20 bg-white text-[#123B66] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123B66]"
+            >
+              <ArrowLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollServices(1)}
+              aria-label="Next dental services"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#123B66]/20 bg-white text-[#123B66] transition-colors hover:border-[#D4AF37] hover:bg-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123B66]"
+            >
+              <ArrowRight size={18} />
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="home-services-carousel"
+          ref={servicesTrackRef}
+          role="region"
+          aria-label="Dental services carousel"
+          tabIndex={0}
+          className="mt-5 grid auto-cols-[88%] grid-flow-col gap-5 overflow-x-auto overscroll-x-contain pb-5 snap-x snap-mandatory scroll-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123B66] sm:auto-cols-[48%] lg:auto-cols-[32%]"
+        >
+          {services.map(service => (
+            <div key={service.path} className="snap-start">
+              <ServiceCard service={service} />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 text-center">
+          <Link to="/services" className="inline-flex items-center gap-2 text-sm font-bold text-teal transition-colors hover:text-[#123B66]">
+            View all dental services <ArrowRight size={16} />
+          </Link>
+        </div>
+      </div>
+    </section>
     <section className="section-pad"><div className="container-shell grid items-center gap-12 lg:grid-cols-2"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" alt="Dental professional speaking with a patient" loading="lazy" className="h-[360px] w-full rounded-3xl object-cover"/><div><p className="eyebrow">A PERSONAL APPROACH</p><h2 className="section-title">Get to know your dental team</h2><p className="mt-5 leading-8 text-slate-600">We believe good dental care begins with listening. Our team aims to explain your options clearly and help you feel comfortable throughout your care.</p><Link to="/about-us" className="btn-primary mt-7">About the practice <ArrowRight size={17}/></Link></div></div></section>
     <section className="bg-forest py-16 text-white"><div className="container-shell flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#a9d4c8]">YOUR NEXT STEP</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Talk to us about your dental care.</h2><p className="mt-3 text-white/70">Contact Oxford Dental Centre to enquire about an appointment.</p></div><Link to="/contact-us" className="btn-light">Contact the practice <ArrowRight size={17}/></Link></div></section>
     <section className="section-pad"><div className="container-shell text-center"><p className="eyebrow">PROUDLY ASSOCIATED WITH</p><div className="mt-8 flex flex-wrap items-center justify-center gap-12 text-xl font-bold tracking-wide text-slate-400"><span>AAID</span><span className="font-display italic">Smilelign</span></div></div></section>
