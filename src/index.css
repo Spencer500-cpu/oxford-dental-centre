@@ -24,7 +24,7 @@ body {
 
 /* Section spacing */
 .section-pad {
-  @apply py-16 md:py-[88px];
+  @apply py-12 sm:py-16 md:py-[88px];
 }
 
 /* Small section labels */

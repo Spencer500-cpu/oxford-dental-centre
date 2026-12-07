@@ -65,11 +65,11 @@ export default function Header() {
           </span>
 
           <span className="min-w-0 leading-tight">
-            <strong className="block truncate font-display text-[17px] text-[#123B66] sm:text-[21px] lg:text-[23px]">
+            <strong className="block truncate font-display text-[15px] text-[#123B66] sm:text-[21px] lg:text-[23px]">
               Oxford Dental Centre
             </strong>
 
-            <small className="mt-1 block text-[7px] font-bold uppercase tracking-[0.19em] text-[#B89625] sm:text-[8px] sm:tracking-[0.24em]">
+            <small className="mt-1 block text-[6px] font-bold uppercase tracking-[0.14em] text-[#B89625] sm:text-[8px] sm:tracking-[0.24em]">
               PERSONAL CARE. HEALTHY SMILES.
             </small>
           </span>

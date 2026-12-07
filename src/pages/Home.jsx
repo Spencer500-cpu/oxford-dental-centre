@@ -8,7 +8,7 @@ export default function Home() {
   return <>
     <SEO title="Oxford Dental Centre | Dentist in Oxford" description="Looking for a dentist in Oxford? Oxford Dental Centre offers personalised general, restorative and cosmetic dental care. Contact the practice to enquire."/>
 
-<section className="relative isolate min-h-[650px] overflow-hidden bg-[#102D4C]">
+<section className="relative isolate min-h-[560px] overflow-hidden bg-[#102D4C] sm:min-h-[650px]">
   <img
     src="/images/hero-dental.jpg"
     alt="Modern dental clinic"
@@ -18,29 +18,29 @@ export default function Home() {
   <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#123B66]/95 via-[#123B66]/78 to-[#123B66]/18" />
   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#123B66]/55 via-transparent to-[#123B66]/10" />
 
-  <div className="container-shell flex min-h-[650px] items-center py-16 lg:py-20">
+  <div className="container-shell flex min-h-[560px] items-center py-12 sm:min-h-[650px] sm:py-16 lg:py-20">
     <div className="relative z-10 max-w-[620px] text-white">
-      <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.25em] text-[#D4AF37] sm:text-sm">
+      <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37] sm:mb-5 sm:text-sm sm:tracking-[0.25em]">
         WELCOME TO OXFORD DENTAL CENTRE
       </p>
 
-      <h1 className="max-w-[600px] font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-[68px]">
+      <h1 className="max-w-[600px] font-display text-[clamp(2.25rem,10vw,3rem)] font-bold leading-[1.05] sm:text-6xl lg:text-[68px]">
         A Beautiful Smile
         <span className="block">
           Begins With <em className="font-normal text-[#D4AF37]">Exceptional Care.</em>
         </span>
       </h1>
 
-      <p className="mt-6 max-w-[520px] text-base leading-8 text-white/85 sm:text-lg">
+      <p className="mt-5 max-w-[520px] text-[15px] leading-7 text-white/85 sm:mt-6 sm:text-lg sm:leading-8">
         Discover personalised dental care in a welcoming,
         comfortable environment. Our team is here to help you
         achieve and maintain a healthy, confident smile.
       </p>
 
-      <div className="mt-9 flex flex-wrap gap-4">
+      <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:gap-4">
         <Link
           to="/contact-us"
-          className="inline-flex items-center gap-3 rounded-full bg-[#D4AF37] px-7 py-4 font-bold text-[#123B66] shadow-lg transition hover:-translate-y-0.5 hover:bg-white"
+          className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#123B66] shadow-lg transition hover:-translate-y-0.5 hover:bg-white sm:w-auto sm:px-7 sm:py-4 sm:text-base"
         >
           Book an Appointment
           <ArrowRight size={18} />
@@ -48,13 +48,13 @@ export default function Home() {
 
         <a
           href={`tel:${practice.phone.replaceAll(' ', '')}`}
-          className="inline-flex items-center rounded-full border-2 border-white/80 px-7 py-4 font-bold text-white transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#123B66]"
+          className="inline-flex w-full items-center justify-center rounded-full border-2 border-white/80 px-5 py-3.5 text-sm font-bold text-white transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#123B66] sm:w-auto sm:px-7 sm:py-4 sm:text-base"
         >
           Call {practice.phone}
         </a>
       </div>
 
-      <div className="mt-12 flex flex-wrap gap-x-8 gap-y-5">
+      <div className="mt-9 flex flex-wrap gap-x-6 gap-y-4 sm:mt-12 sm:gap-x-8 sm:gap-y-5">
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-[#D4AF37] backdrop-blur-sm">
             <ShieldCheck size={22} />
