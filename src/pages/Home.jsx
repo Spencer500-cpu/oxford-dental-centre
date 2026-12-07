@@ -39,7 +39,7 @@ export default function Home() {
 
       <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:gap-4">
         <Link
-          to="/contact-us"
+          to="/book-appointment"
           className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#123B66] shadow-lg transition hover:-translate-y-0.5 hover:bg-white sm:w-auto sm:px-7 sm:py-4 sm:text-base"
         >
           Book an Appointment

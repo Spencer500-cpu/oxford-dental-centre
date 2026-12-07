@@ -13,7 +13,7 @@ export default function Services() {
         <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight text-forest sm:text-5xl">Complete dental care for every smile</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Explore the dental services listed by Oxford Dental Centre. Each patient's needs are different, so a consultation is the best way to discuss your concerns, suitable options and costs.</p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <Link to="/contact-us" className="btn-primary w-full sm:w-auto">Enquire about an appointment <ArrowRight size={17}/></Link>
+          <Link to="/book-appointment" className="btn-primary w-full sm:w-auto">Enquire about an appointment <ArrowRight size={17}/></Link>
           <a href={`tel:${practice.phone.replaceAll(' ', '')}`} className="btn-secondary w-full sm:w-auto"><Phone size={16}/> Call the practice</a>
         </div>
       </div>

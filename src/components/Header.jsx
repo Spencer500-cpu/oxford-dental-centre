@@ -140,13 +140,14 @@ export default function Header() {
         </nav>
 
         {/* DESKTOP PHONE BUTTON */}
-        <a
-          href={`tel:${phoneNumber}`}
+        <Link
+          to="/book-appointment"
+          onClick={closeMenus}
           className="hidden min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#123B66] px-6 text-[13px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#D4AF37] hover:text-[#123B66] lg:inline-flex"
         >
-          <span>Start a consultation</span>
+          <span>Book an appointment</span>
           <span aria-hidden="true">↗</span>
-        </a>
+        </Link>
 
         {/* MOBILE HAMBURGER BUTTON */}
         <button
@@ -232,6 +233,14 @@ export default function Header() {
                 ))}
               </div>
             )}
+
+            <Link
+              to="/book-appointment"
+              onClick={closeMenus}
+              className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-[#D4AF37] px-5 py-3 text-sm font-bold text-[#123B66] transition-colors hover:bg-[#123B66] hover:text-white"
+            >
+              Book an appointment
+            </Link>
 
             {/* MOBILE CALL BUTTON */}
             <a

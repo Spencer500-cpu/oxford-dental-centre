@@ -22,7 +22,7 @@ export default function ContentPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37]">OUR DENTAL SERVICES</p>
           <h1 className="mt-4 max-w-3xl font-display text-3xl leading-tight text-white sm:text-5xl">{page.intro}</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/85 sm:mt-5 sm:text-lg sm:leading-8">{page.body}</p>
-          <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row"><Link to="/contact-us" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#123B66] transition hover:bg-white sm:w-auto">Enquire about an appointment <ArrowRight size={17}/></Link><a href={`tel:${practice.phone.replaceAll(' ', '')}`} className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-white/80 px-5 py-3.5 text-sm font-bold text-white transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#123B66] sm:w-auto"><Phone size={16}/> Call the practice</a></div>
+          <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row"><Link to="/book-appointment" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#123B66] transition hover:bg-white sm:w-auto">Enquire about an appointment <ArrowRight size={17}/></Link><a href={`tel:${practice.phone.replaceAll(' ', '')}`} className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-white/80 px-5 py-3.5 text-sm font-bold text-white transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#123B66] sm:w-auto"><Phone size={16}/> Call the practice</a></div>
         </div>
       </section>
     ) : (
@@ -31,7 +31,7 @@ export default function ContentPage() {
         <p className="eyebrow">OXFORD DENTAL CENTRE</p>
         <h1 className="mt-4 max-w-3xl font-display text-3xl leading-tight text-forest sm:text-5xl">{page.intro}</h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">{page.body}</p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row"><Link to="/contact-us" className="btn-primary w-full sm:w-auto">Enquire about an appointment <ArrowRight size={17}/></Link><a href={`tel:${practice.phone.replaceAll(' ', '')}`} className="btn-secondary w-full sm:w-auto"><Phone size={16}/> Call the practice</a></div>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row"><Link to="/book-appointment" className="btn-primary w-full sm:w-auto">Enquire about an appointment <ArrowRight size={17}/></Link><a href={`tel:${practice.phone.replaceAll(' ', '')}`} className="btn-secondary w-full sm:w-auto"><Phone size={16}/> Call the practice</a></div>
       </div></section>
     )}
     <section className="section-pad"><div className="container-shell grid gap-8 sm:gap-12 lg:grid-cols-[.7fr_1.3fr]">
@@ -39,7 +39,7 @@ export default function ContentPage() {
       {currentService && <div className="rounded-2xl border border-slate-200 p-6"><h2 className="font-display text-xl text-forest">Explore other services</h2><div className="mt-3 grid gap-2">{services.filter(s => s.path !== pathname).slice(0, 7).map(s => <Link key={s.path} to={s.path} className="text-sm text-slate-600 hover:text-teal">{s.title} <span aria-hidden="true">→</span></Link>)}<Link to="/services" className="mt-2 text-sm font-bold text-teal">View all services</Link></div></div>}
       </aside>
       <div className="space-y-8 sm:space-y-10">{page.sections.map(([heading, body]) => <article key={heading} className="border-b border-slate-200 pb-8 last:border-0"><h2 className="font-display text-2xl text-forest">{heading}</h2><p className="mt-4 leading-7 text-slate-600 sm:leading-8">{body}</p></article>)}
-        {currentService && <div className="rounded-2xl bg-cream p-6 sm:p-8"><p className="text-sm leading-7 text-slate-600">This page provides general information to help you prepare for a conversation with your dentist. It is not a diagnosis or a personalised treatment recommendation. Your dentist will assess your circumstances and explain appropriate options, risks and costs.</p><Link to="/contact-us" className="mt-5 inline-flex items-center gap-2 font-bold text-teal">Contact us about this service <ArrowRight size={16}/></Link></div>}
+        {currentService && <div className="rounded-2xl bg-cream p-6 sm:p-8"><p className="text-sm leading-7 text-slate-600">This page provides general information to help you prepare for a conversation with your dentist. It is not a diagnosis or a personalised treatment recommendation. Your dentist will assess your circumstances and explain appropriate options, risks and costs.</p><Link to="/book-appointment" className="mt-5 inline-flex items-center gap-2 font-bold text-teal">Request an appointment <ArrowRight size={16}/></Link></div>}
         {pathname === '/contact-us' && <div className="overflow-hidden rounded-2xl border border-slate-200"><iframe title="Map showing Oxford Dental Centre" src="https://www.google.com/maps?q=162%20Banbury%20Road%2C%20Oxford%20OX2%207BT&output=embed" width="100%" height="340" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/></div>}
       </div>
     </div></section>
