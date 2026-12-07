@@ -9,22 +9,22 @@ export const practice = {
 // Service names follow the navigation shown on the original Oxford Dental Centre website.
 // Descriptions below are newly written patient information, not quotations from the practice.
 export const services = [
-  { title: 'Dental Emergencies', path: '/dental-emergencies', desc: 'Guidance on getting in touch when you have sudden dental pain, damage or swelling.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'General Dentistry', path: '/general-dentistry', desc: 'Routine and restorative dental care to help you look after your teeth and gums.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Cosmetic Treatments', path: '/cosmetic-treatments', desc: 'Discuss options to improve the appearance of your smile with a dental professional.', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Dentures', path: '/dentures', desc: 'Explore removable tooth-replacement options and how fit and comfort are assessed.', image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Dental Crowns', path: '/dental-crowns', desc: 'Learn how a crown may help restore and protect a weakened or damaged tooth.', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Dental Bridges', path: '/dental-bridges', desc: 'Information about fixed options that can replace one or more missing teeth.', image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Oral Hygiene & Bad Breath', path: '/oral-hygiene-bad-breath', desc: 'Practical advice about daily oral care, gum health and persistent bad breath.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Root Canal Treatment', path: '/root-canal-treatment', desc: 'Understand why root canal treatment may be recommended and what assessment involves.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Orthodontic Treatment', path: '/orthodontic-treatment', desc: 'Discuss options for improving tooth alignment and your bite.', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Dental Implants', path: '/dental-implants', desc: 'Explore implant consultations as one possible option for replacing missing teeth.', image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Oral & Teeth Extractions', path: '/oral-teeth-extractions', desc: 'Information about dental assessments when a tooth may need to be removed.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Wisdom Teeth Removal', path: '/wisdom-teeth-removal', desc: 'Learn about wisdom tooth assessment, possible removal and aftercare discussions.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Nervous Patients Welcome', path: '/nervous-patients', desc: 'Find out how to talk to the practice about dental anxiety and your concerns.', image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85' },
+  { title: 'Dental Emergencies', path: '/dental-emergencies', desc: 'Guidance on getting in touch when you have sudden dental pain, damage or swelling.', image: '/images/service-dental-emergencies.jpg' },
+  { title: 'General Dentistry', path: '/general-dentistry', desc: 'Routine and restorative dental care to help you look after your teeth and gums.', image: '/images/service-general-dentistry.jpg' },
+  { title: 'Cosmetic Treatments', path: '/cosmetic-treatments', desc: 'Discuss options to improve the appearance of your smile with a dental professional.', image: '/images/service-cosmetic-treatments.jpg' },
+  { title: 'Dentures', path: '/dentures', desc: 'Explore removable tooth-replacement options and how fit and comfort are assessed.', image: '/images/service-dentures.jpg' },
+  { title: 'Dental Crowns', path: '/dental-crowns', desc: 'Learn how a crown may help restore and protect a weakened or damaged tooth.', image: '/images/service-dental-crowns.jpg' },
+  { title: 'Dental Bridges', path: '/dental-bridges', desc: 'Information about fixed options that can replace one or more missing teeth.', image: '/images/service-dental-bridges.jpg' },
+  { title: 'Oral Hygiene & Bad Breath', path: '/oral-hygiene-bad-breath', desc: 'Practical advice about daily oral care, gum health and persistent bad breath.', image: '/images/service-oral-hygiene.jpg' },
+  { title: 'Root Canal Treatment', path: '/root-canal-treatment', desc: 'Understand why root canal treatment may be recommended and what assessment involves.', image: '/images/service-root-canal.jpg' },
+  { title: 'Orthodontic Treatment', path: '/orthodontic-treatment', desc: 'Discuss options for improving tooth alignment and your bite.', image: '/images/service-orthodontic.jpg' },
+  { title: 'Dental Implants', path: '/dental-implants', desc: 'Explore implant consultations as one possible option for replacing missing teeth.', image: '/images/service-dental-implants.jpg' },
+  { title: 'Oral & Teeth Extractions', path: '/oral-teeth-extractions', desc: 'Information about dental assessments when a tooth may need to be removed.', image: '/images/service-extractions.jpg' },
+  { title: 'Wisdom Teeth Removal', path: '/wisdom-teeth-removal', desc: 'Learn about wisdom tooth assessment, possible removal and aftercare discussions.', image: '/images/service-wisdom-teeth.jpg' },
+  { title: 'Nervous Patients Welcome', path: '/nervous-patients', desc: 'Find out how to talk to the practice about dental anxiety and your concerns.', image: '/images/service-nervous-patients.jpg' },
   // These treatments are also mentioned on the practice homepage and remain directly accessible.
-  { title: 'Teeth Whitening', path: '/teeth-whitening', desc: 'Discuss professional whitening options and whether they are suitable for your teeth.', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Composite Bonding', path: '/composite-bonding', desc: 'Explore tooth-coloured composite bonding for selected cosmetic concerns.', image: 'https://images.unsplash.com/photo-1606811971598-6d5c6b7e7c1f?auto=format&fit=crop&w=900&q=85' },
+  { title: 'Teeth Whitening', path: '/teeth-whitening', desc: 'Discuss professional whitening options and whether they are suitable for your teeth.', image: '/images/service-teeth-whitening.jpg' },
+  { title: 'Composite Bonding', path: '/composite-bonding', desc: 'Explore tooth-coloured composite bonding for selected cosmetic concerns.', image: '/images/service-composite-bonding.jpg' },
 ]
 
 const servicePages = {

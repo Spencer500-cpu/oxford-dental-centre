@@ -1,7 +1,7 @@
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, X, Phone, ChevronDown } from 'lucide-react'
+import { ChevronDown, Menu, Phone, X } from 'lucide-react'
 import { practice, services } from '../data'
 
 const nav = [
@@ -13,6 +13,7 @@ const nav = [
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const headerRef = useRef(null)
 
   const closeMenus = () => {
     setMobileOpen(false)
@@ -21,51 +22,62 @@ export default function Header() {
 
   const phoneNumber = practice.phone.replaceAll(' ', '')
 
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setServicesOpen(false)
+        setMobileOpen(false)
+      }
+    }
+
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setServicesOpen(false)
+        setMobileOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('keydown', handleEscape)
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [])
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D4AF37]/30 bg-[#F3EFE5]/95 shadow-sm backdrop-blur">
-
-      {/* TOP CONTACT BAR */}
-      <div className="bg-[#123B66] text-[#F3EFE5]">
-        <div className="container-shell flex min-h-[36px] flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 text-[11px] sm:text-xs">
-          <span>Personalised dental care in Oxford</span>
-
-          <a
-            href={`tel:${phoneNumber}`}
-            className="inline-flex items-center gap-2 font-semibold hover:text-[#D4AF37]"
-          >
-            <Phone size={13} />
-            {practice.phone}
-          </a>
-        </div>
-      </div>
-
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 border-b border-[#123B66]/10 bg-[#F7F3EA]/95 backdrop-blur-xl"
+    >
       {/* MAIN HEADER */}
-      <div className="container-shell flex min-h-[76px] items-center justify-between gap-3 py-3 sm:min-h-[82px] sm:gap-5">
+      <div className="container-shell flex min-h-[78px] items-center justify-between gap-4 py-3 sm:min-h-[86px]">
 
         {/* LOGO */}
         <Link
           to="/"
           onClick={closeMenus}
-          className="flex min-w-0 shrink items-center gap-2 sm:gap-3"
+          className="group flex min-w-0 shrink items-center gap-2.5"
         >
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#123B66] font-display text-xl text-[#D4AF37] sm:h-12 sm:w-12 sm:text-2xl">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#D4AF37]/60 bg-[#123B66] font-display text-2xl text-[#D4AF37] transition-transform group-hover:-rotate-3 sm:h-12 sm:w-12">
             O
           </span>
 
           <span className="min-w-0 leading-tight">
-            <strong className="block truncate font-display text-base text-[#123B66] sm:text-xl lg:text-2xl">
+            <strong className="block truncate font-display text-[17px] text-[#123B66] sm:text-[21px] lg:text-[23px]">
               Oxford Dental Centre
             </strong>
 
-            <small className="block text-[8px] uppercase tracking-[0.16em] text-[#B89625] sm:text-[10px] sm:tracking-[0.24em]">
-              Personalised quality care
+            <small className="mt-1 block text-[7px] font-bold uppercase tracking-[0.19em] text-[#B89625] sm:text-[8px] sm:tracking-[0.24em]">
+              PERSONAL CARE. HEALTHY SMILES.
             </small>
           </span>
         </Link>
 
         {/* DESKTOP NAVIGATION */}
         <nav
-          className="hidden items-center gap-5 lg:flex xl:gap-6"
+          className="hidden items-center gap-7 lg:flex xl:gap-9"
           aria-label="Main navigation"
         >
           {nav.map(([label, to]) => (
@@ -73,7 +85,9 @@ export default function Header() {
               key={to}
               to={to}
               className={({ isActive }) =>
-                `nav-link whitespace-nowrap ${isActive ? 'nav-active' : ''}`
+                `relative py-3 text-[13px] font-semibold transition-colors ${
+                  isActive ? 'text-[#123B66]' : 'text-[#123B66]/75 hover:text-[#123B66]'
+                }`
               }
             >
               {label}
@@ -84,7 +98,7 @@ export default function Header() {
           <div className="relative">
             <button
               type="button"
-              className="nav-link inline-flex items-center gap-1 whitespace-nowrap"
+              className="inline-flex items-center gap-1 py-3 text-[13px] font-semibold text-[#123B66]/75 transition-colors hover:text-[#123B66]"
               aria-expanded={servicesOpen}
               aria-controls="desktop-services-menu"
               onClick={() => setServicesOpen(v => !v)}
@@ -99,14 +113,15 @@ export default function Header() {
             {servicesOpen && (
               <div
                 id="desktop-services-menu"
-                className="absolute right-0 top-full z-50 mt-3 max-h-[70vh] w-72 overflow-y-auto rounded-xl border border-[#D8CDB8] bg-[#F3EFE5] p-2 shadow-xl"
+                className="absolute right-0 top-full z-50 mt-4 max-h-[70vh] w-80 overflow-y-auto rounded-2xl border border-[#D8CDB8] bg-white p-2 shadow-[0_24px_60px_rgba(18,59,102,0.16)]"
               >
                 <Link
                   to="/services"
                   onClick={closeMenus}
-                  className="mb-1 block rounded-lg bg-[#123B66] px-3 py-2.5 text-sm font-bold text-[#D4AF37] hover:bg-[#0B2948]"
+                  className="mb-1 flex items-center justify-between rounded-xl bg-[#123B66] px-4 py-3 text-sm font-bold text-[#D4AF37] hover:bg-[#0B2948]"
                 >
-                  Explore all services →
+                  <span>Explore all services</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
 
                 {services.map(s => (
@@ -114,7 +129,7 @@ export default function Header() {
                     key={s.path}
                     to={s.path}
                     onClick={closeMenus}
-                    className="block rounded-lg px-3 py-2 text-sm text-[#123B66] hover:bg-[#D8CDB8]"
+                    className="block rounded-lg px-4 py-2.5 text-sm text-[#123B66] transition-colors hover:bg-[#F3EFE5] hover:text-[#B89625]"
                   >
                     {s.title}
                   </Link>
@@ -127,9 +142,10 @@ export default function Header() {
         {/* DESKTOP PHONE BUTTON */}
         <a
           href={`tel:${phoneNumber}`}
-          className="btn-primary hidden whitespace-nowrap lg:inline-flex"
+          className="hidden min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#123B66] px-6 text-[13px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#D4AF37] hover:text-[#123B66] lg:inline-flex"
         >
-          Call the practice
+          <span>Start a consultation</span>
+          <span aria-hidden="true">↗</span>
         </a>
 
         {/* MOBILE HAMBURGER BUTTON */}
@@ -142,7 +158,7 @@ export default function Header() {
             setMobileOpen(v => !v)
             setServicesOpen(false)
           }}
-          className="ml-auto flex h-12 w-12 min-h-12 min-w-12 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37] bg-[#D4AF37] text-[#123B66] shadow-sm transition-colors hover:bg-[#F3EFE5] focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:ring-offset-2 lg:hidden"
+          className="ml-auto flex h-12 w-12 min-h-12 min-w-12 shrink-0 items-center justify-center rounded-full border border-[#123B66]/10 bg-[#123B66] text-white shadow-md transition-colors hover:bg-[#D4AF37] hover:text-[#123B66] focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:ring-offset-2 lg:hidden"
         >
           {mobileOpen ? (
             <X size={27} strokeWidth={2.5} />
@@ -156,7 +172,7 @@ export default function Header() {
       {mobileOpen && (
         <nav
           id="mobile-navigation"
-          className="max-h-[75vh] overflow-y-auto border-t border-[#D8CDB8] bg-[#F3EFE5] px-4 py-4 shadow-lg lg:hidden"
+          className="max-h-[75vh] overflow-y-auto border-t border-[#D8CDB8] bg-[#FBFAF7] px-4 py-5 shadow-[0_20px_40px_rgba(18,59,102,0.12)] lg:hidden"
           aria-label="Mobile navigation"
         >
           <div className="container-shell grid gap-1">

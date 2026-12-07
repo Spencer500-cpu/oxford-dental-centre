@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ShieldCheck, HeartHandshake, Sparkles } from 'lucide-react'
+import { ArrowRight, ShieldCheck, HeartHandshake } from 'lucide-react'
 import SEO from '../components/SEO'
 import ServiceCard from '../components/ServiceCard'
 import { services, practice } from '../data'
@@ -8,33 +8,39 @@ export default function Home() {
   return <>
     <SEO title="Oxford Dental Centre | Dentist in Oxford" description="Looking for a dentist in Oxford? Oxford Dental Centre offers personalised general, restorative and cosmetic dental care. Contact the practice to enquire."/>
 
-<section className="relative overflow-hidden bg-white">
-  <div className="container-shell grid min-h-[650px] items-center gap-12 py-16 lg:grid-cols-2 lg:py-20">
+<section className="relative isolate min-h-[650px] overflow-hidden bg-[#102D4C]">
+  <img
+    src="/images/hero-dental.jpg"
+    alt="Modern dental clinic"
+    className="absolute inset-0 -z-30 h-full w-full scale-[1.03] object-cover object-center blur-[1.5px]"
+  />
 
-    {/* LEFT SIDE - TEXT */}
-    <div className="relative z-10">
+  <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#123B66]/95 via-[#123B66]/78 to-[#123B66]/18" />
+  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#123B66]/55 via-transparent to-[#123B66]/10" />
 
-      <p className="mb-5 text-sm font-bold uppercase tracking-[0.25em] text-[#D4AF37]">
+  <div className="container-shell flex min-h-[650px] items-center py-16 lg:py-20">
+    <div className="relative z-10 max-w-[620px] text-white">
+      <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.25em] text-[#D4AF37] sm:text-sm">
         WELCOME TO OXFORD DENTAL CENTRE
       </p>
 
-      <h1 className="max-w-xl font-display text-5xl font-bold leading-[1.12] text-[#123B66] sm:text-6xl">
-        A Beautiful Smile Begins With
-        <span className="text-[#D4AF37]"> Exceptional Care.</span>
+      <h1 className="max-w-[600px] font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-[68px]">
+        A Beautiful Smile
+        <span className="block">
+          Begins With <em className="font-normal text-[#D4AF37]">Exceptional Care.</em>
+        </span>
       </h1>
 
-      <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600">
+      <p className="mt-6 max-w-[520px] text-base leading-8 text-white/85 sm:text-lg">
         Discover personalised dental care in a welcoming,
         comfortable environment. Our team is here to help you
         achieve and maintain a healthy, confident smile.
       </p>
 
-      {/* BUTTONS */}
       <div className="mt-9 flex flex-wrap gap-4">
-
         <Link
           to="/contact-us"
-          className="inline-flex items-center gap-3 rounded-full bg-[#123B66] px-7 py-4 font-bold text-white shadow-lg transition hover:bg-[#D4AF37] hover:text-[#123B66]"
+          className="inline-flex items-center gap-3 rounded-full bg-[#D4AF37] px-7 py-4 font-bold text-[#123B66] shadow-lg transition hover:-translate-y-0.5 hover:bg-white"
         >
           Book an Appointment
           <ArrowRight size={18} />
@@ -42,79 +48,34 @@ export default function Home() {
 
         <a
           href={`tel:${practice.phone.replaceAll(' ', '')}`}
-          className="inline-flex items-center rounded-full border-2 border-[#D4AF37] px-7 py-4 font-bold text-[#123B66] transition hover:bg-[#D4AF37]"
+          className="inline-flex items-center rounded-full border-2 border-white/80 px-7 py-4 font-bold text-white transition hover:border-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#123B66]"
         >
           Call {practice.phone}
         </a>
-
       </div>
 
-      {/* TRUST INDICATORS */}
       <div className="mt-12 flex flex-wrap gap-x-8 gap-y-5">
-
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-[#F8F2DF] text-[#D4AF37]">
+          <span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-[#D4AF37] backdrop-blur-sm">
             <ShieldCheck size={22} />
           </span>
           <div>
-            <strong className="block text-sm text-[#123B66]">
-              Personalised Care
-            </strong>
-            <span className="text-xs text-slate-500">
-              Focused on your needs
-            </span>
+            <strong className="block text-sm text-white">Personalised Care</strong>
+            <span className="text-xs text-white/65">Focused on your needs</span>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-[#F8F2DF] text-[#D4AF37]">
+          <span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-[#D4AF37] backdrop-blur-sm">
             <HeartHandshake size={22} />
           </span>
           <div>
-            <strong className="block text-sm text-[#123B66]">
-              Patient First
-            </strong>
-            <span className="text-xs text-slate-500">
-              Friendly dental care
-            </span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    {/* RIGHT SIDE - IMAGE */}
-    <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
-
-      <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full border-[12px] border-[#D4AF37]/20" />
-
-      <img
-        src="/images/hero-dental.jpg"
-        alt="Modern dental clinic"
-        fetchPriority="high"
-        className="relative z-10 h-[420px] w-full rounded-[2rem] object-cover shadow-2xl sm:h-[540px]"
-      />
-
-      <div className="absolute -bottom-5 -left-5 z-20 rounded-2xl border border-[#D4AF37]/30 bg-white p-5 shadow-xl">
-        <div className="flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-[#123B66] text-[#D4AF37]">
-            <Sparkles size={24} />
-          </span>
-          <div>
-            <strong className="block text-base text-[#123B66]">
-              Your Smile Matters
-            </strong>
-            <span className="text-xs text-slate-500">
-              Oxford Dental Centre
-            </span>
+            <strong className="block text-sm text-white">Patient First</strong>
+            <span className="text-xs text-white/65">Friendly dental care</span>
           </div>
         </div>
       </div>
-
-      <div className="absolute -bottom-8 right-8 h-20 w-20 rounded-full bg-[#D4AF37]/10" />
-
     </div>
-
   </div>
 </section>
 
