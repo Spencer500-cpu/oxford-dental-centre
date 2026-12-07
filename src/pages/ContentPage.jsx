@@ -5,10 +5,32 @@ import { pageContent, practice, services } from '../data'
 
 export default function ContentPage() {
   const { pathname } = useLocation()
-  const page = pageContent[pathname] || pageContent['/about-us']
+  const page = pageContent[pathname]
+  if (!page) {
+    return <>
+      <SEO
+        title="Page not found | Oxford Dental Centre"
+        description="The page you are looking for could not be found. Visit Oxford Dental Centre to explore dental services and contact details."
+        path={pathname}
+        robots="noindex,follow"
+      />
+      <section className="bg-cream py-16 sm:py-24">
+        <div className="container-shell">
+          <p className="eyebrow">404 - PAGE NOT FOUND</p>
+          <h1 className="mt-4 font-display text-3xl text-forest sm:text-5xl">We couldn’t find that page</h1>
+          <p className="mt-4 max-w-2xl leading-7 text-slate-600">The address may have changed or the page may no longer be available.</p>
+          <Link to="/" className="btn-primary mt-7">Return to the homepage <ArrowRight size={17}/></Link>
+        </div>
+      </section>
+    </>
+  }
+
   const currentService = services.find(service => service.path === pathname)
+  const description = currentService
+    ? `${currentService.desc} Contact Oxford Dental Centre in Oxford to discuss your options.`
+    : page.description
   return <>
-    <SEO title={`${page.title} | Oxford Dental Centre`} description={page.description} path={pathname}/>
+    <SEO title={`${page.title} | Oxford Dental Centre`} description={description} path={pathname}/>
     {currentService ? (
       <section className="relative isolate min-h-[360px] overflow-hidden bg-[#123B66] sm:min-h-[420px]">
         <img

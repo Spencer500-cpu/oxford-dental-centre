@@ -54,6 +54,7 @@ export default function BookAppointment() {
         title="Request an Appointment | Oxford Dental Centre"
         description="Send Oxford Dental Centre an appointment request and preferred times. The practice will contact you to confirm availability."
         path="/book-appointment"
+        robots="noindex,follow"
       />
       <section className="bg-cream py-12 sm:py-16">
         <div className="container-shell">
