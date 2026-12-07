@@ -19,11 +19,11 @@ export default function Home() {
   <img
     src="/images/hero-dental.jpg"
     alt="Modern dental clinic"
-    className="absolute inset-0 -z-30 h-full w-full scale-[1.03] object-cover object-center blur-[1.5px]"
+    className="absolute inset-0 -z-30 h-full w-full scale-[1.02] object-cover object-center"
   />
 
-  <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#123B66]/95 via-[#123B66]/78 to-[#123B66]/18" />
-  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#123B66]/55 via-transparent to-[#123B66]/10" />
+  <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#123B66]/90 via-[#123B66]/65 to-[#123B66]/12" />
+  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#123B66]/45 via-transparent to-[#123B66]/10" />
 
   <div className="container-shell flex min-h-[560px] items-center py-12 sm:min-h-[650px] sm:py-16 lg:py-20">
     <div className="relative z-10 max-w-[620px] text-white">
