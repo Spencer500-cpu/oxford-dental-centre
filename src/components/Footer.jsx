@@ -15,6 +15,6 @@ export default function Footer() {
         <Link to="/about-us">About Us</Link><Link to="/services">All Services</Link><Link to="/general-dentistry">General Dentistry</Link><Link to="/root-canal-treatment">Root Canal Treatment</Link><Link to="/dentures">Dentures</Link><Link to="/dental-implants">Dental Implants</Link><Link to="/contact-us">Contact Us</Link>
       </div></div>
     </div>
-    <div className="border-t border-white/10"><div className="container-shell flex flex-col justify-between gap-2 py-5 text-xs text-white/55 sm:flex-row"><span>© {new Date().getFullYear()} Oxford Dental Centre. All rights reserved.</span><span>Website redevelopment concept</span></div></div>
+    <div className="border-t border-white/10"><div className="container-shell flex flex-col justify-between gap-2 py-5 text-xs text-white/55 sm:flex-row"><span>© {new Date().getFullYear()} Oxford Dental Centre. All rights reserved.</span><a href="https://www.lanternintelligencesolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="Website designed and developed by Lantern Solutions" className="inline-flex items-center gap-1.5 transition-colors hover:text-[#D4AF37]"><span>Website by</span><span className="font-semibold text-white/75">Lantern Solutions</span><span aria-hidden="true">↗</span></a></div></div>
   </footer>
 }
