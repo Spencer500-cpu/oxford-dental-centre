@@ -64,12 +64,23 @@ export default function BookAppointment() {
               Request an appointment
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              Tell us how to reach you and when you would prefer to come in. The practice will contact you to discuss availability.
+              Call the practice to arrange an appointment, or send an appointment request by email and the team will contact you to discuss availability.
             </p>
+
+            <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#D4AF37]/40 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div>
+                <h2 className="font-display text-xl text-forest">Need to arrange a visit?</h2>
+                <p className="mt-1 text-sm leading-6 text-slate-600">Calling is the most direct way to discuss appointment availability.</p>
+              </div>
+              <a href={`tel:${phoneNumber}`} className="btn-primary min-h-12 shrink-0">
+                <Phone size={17} />
+                Call {practice.phone}
+              </a>
+            </div>
 
             <div className="mt-7 grid gap-3 rounded-2xl border border-[#D4AF37]/40 bg-white p-5 sm:grid-cols-2 sm:p-6">
               <p className="text-sm leading-6 text-slate-600">
-                <strong className="text-[#123B66]">Please note:</strong> this is a request, not a confirmed booking. Submitting opens your email app; review the message and press Send there.
+                <strong className="text-[#123B66]">Please note:</strong> this is a request, not a confirmed booking. The website prepares an email; review it and press Send in your email app.
               </p>
               <p className="text-sm leading-6 text-slate-600">
                 Please do not include detailed medical or other sensitive information. For urgent concerns, call <a href={`tel:${phoneNumber}`} className="font-semibold text-[#123B66] underline">{practice.phone}</a> during practice hours or <a href={`tel:${practice.emergencyPhone.replaceAll(' ', '')}`} className="font-semibold text-[#123B66] underline">{practice.emergencyPhone}</a> for out-of-hours guidance.
@@ -141,7 +152,7 @@ export default function BookAppointment() {
               </div>
 
               <button type="submit" className="btn-primary min-h-12 w-full sm:w-auto">
-                Prepare appointment request
+                Open appointment request email
                 <ArrowRight size={17} />
               </button>
 

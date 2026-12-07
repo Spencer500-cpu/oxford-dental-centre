@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, Phone, ChevronRight } from 'lucide-react'
 import SEO from '../components/SEO'
-import { pageContent, practice, services } from '../data'
+import { directionsUrl, gdcRegisterUrl, pageContent, practice, services } from '../data'
 
 export default function ContentPage() {
   const { pathname } = useLocation()
@@ -57,10 +57,10 @@ export default function ContentPage() {
       </div></section>
     )}
     <section className="section-pad"><div className="container-shell grid gap-8 sm:gap-12 lg:grid-cols-[.7fr_1.3fr]">
-      <aside className="space-y-6"><div className="rounded-2xl bg-mint p-5 sm:p-7"><p className="eyebrow">CONTACT DETAILS</p><h2 className="mt-3 font-display text-2xl text-forest">Oxford Dental Centre</h2><p className="mt-3 break-words text-sm leading-7 text-slate-600">{practice.address}</p><a className="mt-4 block font-bold text-teal" href={`tel:${practice.phone.replaceAll(' ', '')}`}>{practice.phone}</a><a className="mt-2 block break-all text-sm text-teal" href={`mailto:${practice.email}`}>{practice.email}</a></div>
+      <aside className="space-y-6"><div className="rounded-2xl bg-mint p-5 sm:p-7"><p className="eyebrow">CONTACT DETAILS</p><h2 className="mt-3 font-display text-2xl text-forest">Oxford Dental Centre</h2><p className="mt-3 break-words text-sm leading-7 text-slate-600">{practice.address}</p><a className="mt-3 inline-block font-bold text-teal underline" href={directionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a><p className="mt-4 text-sm leading-6 text-slate-600"><strong className="text-[#123B66]">Hours</strong><br/>{practice.openingHours}<br/>{practice.weekendHours}</p><a className="mt-4 block font-bold text-teal" href={`tel:${practice.phone.replaceAll(' ', '')}`}>{practice.phone}</a><a className="mt-2 block break-all text-sm text-teal" href={`mailto:${practice.email}`}>{practice.email}</a></div>
       {currentService && <div className="rounded-2xl border border-slate-200 p-6"><h2 className="font-display text-xl text-forest">Explore other services</h2><div className="mt-3 grid gap-2">{services.filter(s => s.path !== pathname).slice(0, 7).map(s => <Link key={s.path} to={s.path} className="text-sm text-slate-600 hover:text-teal">{s.title} <span aria-hidden="true">→</span></Link>)}<Link to="/services" className="mt-2 text-sm font-bold text-teal">View all services</Link></div></div>}
       </aside>
-      <div className="space-y-8 sm:space-y-10">{page.sections.map(([heading, body]) => <article key={heading} className="border-b border-slate-200 pb-8 last:border-0"><h2 className="font-display text-2xl text-forest">{heading}</h2><p className="mt-4 leading-7 text-slate-600 sm:leading-8">{body}</p></article>)}
+      <div className="space-y-8 sm:space-y-10">{page.sections.map(([heading, body]) => <article key={heading} className="border-b border-slate-200 pb-8 last:border-0"><h2 className="font-display text-2xl text-forest">{heading}</h2><p className="mt-4 leading-7 text-slate-600 sm:leading-8">{body}</p>{pathname === '/about-us' && heading === 'Meet the principal dentist' && <a href={gdcRegisterUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-bold text-teal underline underline-offset-4">Search the GDC register</a>}</article>)}
         {currentService && <div className="rounded-2xl bg-cream p-6 sm:p-8"><p className="text-sm leading-7 text-slate-600">This page provides general information to help you prepare for a conversation with your dentist. It is not a diagnosis or a personalised treatment recommendation. Your dentist will assess your circumstances and explain appropriate options, risks and costs.</p><Link to="/book-appointment" className="mt-5 inline-flex items-center gap-2 font-bold text-teal">Request an appointment <ArrowRight size={16}/></Link></div>}
         {pathname === '/contact-us' && <div className="overflow-hidden rounded-2xl border border-slate-200"><iframe title="Map showing Oxford Dental Centre" src="https://www.google.com/maps?q=162%20Banbury%20Road%2C%20Oxford%20OX2%207BT&output=embed" width="100%" height="340" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/></div>}
       </div>

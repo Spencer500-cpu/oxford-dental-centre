@@ -7,6 +7,8 @@ import { practice, services } from '../data'
 const nav = [
   ['Home', '/'],
   ['About Us', '/about-us'],
+  ['Fees & Finance', '/fees-and-finance'],
+  ['FAQs', '/faqs'],
   ['Contact Us', '/contact-us'],
 ]
 

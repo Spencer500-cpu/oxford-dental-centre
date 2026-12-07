@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ShieldCheck, HeartHandshake } from 'lucide-react'
 import SEO from '../components/SEO'
 import ServiceCard from '../components/ServiceCard'
-import { services, practice } from '../data'
+import { gdcRegisterUrl, services, practice } from '../data'
 
 const featuredServicePaths = new Set([
   '/dental-emergencies',
@@ -109,7 +109,34 @@ export default function Home() {
         </div>
       </div>
     </section>
-    <section className="section-pad"><div className="container-shell grid items-center gap-12 lg:grid-cols-2"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" alt="Dental professional speaking with a patient" loading="lazy" className="h-[360px] w-full rounded-3xl object-cover"/><div><p className="eyebrow">A PERSONAL APPROACH</p><h2 className="section-title">Get to know your dental team</h2><p className="mt-5 leading-8 text-slate-600">We believe good dental care begins with listening. Our team aims to explain your options clearly and help you feel comfortable throughout your care.</p><Link to="/about-us" className="btn-primary mt-7">About the practice <ArrowRight size={17}/></Link></div></div></section>
+    <section className="section-pad">
+      <div className="container-shell grid items-center gap-10 lg:grid-cols-[1fr_.85fr]">
+        <div>
+          <p className="eyebrow">MEET YOUR DENTAL TEAM</p>
+          <h2 className="section-title">Care from a named, registered dentist.</h2>
+          <p className="mt-5 leading-8 text-slate-600">
+            The practice identifies Dr Leonard Bowora as its principal dentist. Read about his published qualifications and GDC registration on our practice page.
+          </p>
+          <Link to="/about-us" className="btn-primary mt-7">Meet Dr Bowora <ArrowRight size={17}/></Link>
+        </div>
+        <div className="rounded-3xl bg-cream p-7 sm:p-9">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-teal">PRINCIPAL DENTIST</p>
+          <h3 className="mt-3 font-display text-2xl text-forest">Dr Leonard Bowora</h3>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Dental surgeon · GDC registration number 75199</p>
+          <a
+            href={gdcRegisterUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block text-sm font-bold text-teal underline underline-offset-4"
+          >
+            Check the GDC register
+          </a>
+          <p className="mt-5 border-t border-[#123B66]/10 pt-5 text-sm leading-7 text-slate-600">
+            Oxford Dental Centre’s published profile says the practice has served its community since 2004.
+          </p>
+        </div>
+      </div>
+    </section>
     <section className="bg-forest py-16 text-white"><div className="container-shell flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#a9d4c8]">YOUR NEXT STEP</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Talk to us about your dental care.</h2><p className="mt-3 text-white/70">Contact Oxford Dental Centre to enquire about an appointment.</p></div><Link to="/contact-us" className="btn-light">Contact the practice <ArrowRight size={17}/></Link></div></section>
     <section className="section-pad">
       <div className="container-shell text-center">

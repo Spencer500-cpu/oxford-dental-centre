@@ -4,7 +4,12 @@ export const practice = {
   phone: '+44 1865 493372',
   emergencyPhone: '+44 7985 716665',
   email: 'info@oxforddentalcentre.co.uk',
+  openingHours: 'Monday–Friday, 09:00–17:00',
+  weekendHours: 'Saturday and Sunday: Closed',
 }
+
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(practice.address)}`
+export const gdcRegisterUrl = 'https://olr.gdc-uk.org/SearchRegister'
 
 // Service names follow the navigation shown on the original Oxford Dental Centre website.
 // Descriptions below are newly written patient information, not quotations from the practice.
@@ -110,12 +115,41 @@ export const pageContent = {
     title: 'About Oxford Dental Centre', description: 'Learn about Oxford Dental Centre, our approach to personalised dental care and principal dentist Dr Leonard Bowora.',
     intro: 'Personalised dental care in a welcoming environment',
     body: 'Oxford Dental Centre describes itself as a family dental clinic in Oxford, established in 2004, with a focus on personalised care and continuity.',
-    sections: [['Meet the principal dentist', 'The practice website identifies Dr Leonard Bowora as principal dentist. His published qualifications include MSc (Oral Surgery), BChD, DCR(T), PDD (US) and postgraduate training in implantology. GDC number: 75199.'], ['Our approach', 'The practice describes an approach centred on tailoring care to individual needs and helping patients understand their treatment options.']]
+    sections: [
+      ['Meet the principal dentist', 'The practice identifies Dr Leonard Bowora as its principal dentist and dental surgeon. His published qualifications include MSc (Oral Surgery), BChD, DCR(T), PDD (US) and a Diploma in Implantology from Lille, France. His published GDC registration number is 75199.'],
+      ['Professional associations', 'The practice profile lists Dr Bowora as an Associate Fellow of the American Academy of Implant Dentistry (AAID).'],
+      ['Our approach', 'The practice describes an approach centred on tailoring care to individual needs and helping patients understand their treatment options.']
+    ]
+  },
+  '/fees-and-finance': {
+    title: 'Dental Fees and Finance', description: 'Read Oxford Dental Centre’s published consultation fees and how individual treatment estimates are discussed.',
+    intro: 'Clear information about fees',
+    body: 'Oxford Dental Centre publishes typical consultation fees and explains that treatment costs depend on individual needs. Contact the practice to confirm current fees before arranging care.',
+    sections: [
+      ['Consultation fees', 'The practice website lists typical consultation fees of £95 for adults and £65 for children. Please confirm the current fee with the practice when arranging your appointment, as prices may change.'],
+      ['Treatment estimates', 'Treatment costs depend on the complexity of your individual needs. The practice says it provides a treatment plan and fee estimate after your consultation, so you can discuss the proposed care and costs before deciding.'],
+      ['Payment and finance options', 'The practice website does not publish specific payment plans or finance terms. Contact the practice to ask which payment methods or finance options, if any, are currently available.']
+    ]
+  },
+  '/faqs': {
+    title: 'Patient FAQs', description: 'Answers to common questions about appointments, fees, opening hours and visiting Oxford Dental Centre.',
+    intro: 'Questions before your visit',
+    body: 'Find practical information about contacting the practice, consultation fees and what to expect. For advice about your own dental health, contact a dental professional.',
+    sections: [
+      ['How do I arrange an appointment?', `Call the practice on ${practice.phone} during opening hours. You can also use the appointment request form, which prepares an email for you to review and send. A request is not a confirmed booking; the practice will need to confirm availability.`],
+      ['What are the opening hours?', `${practice.openingHours}. ${practice.weekendHours}`],
+      ['How much is a consultation?', 'The practice website lists typical consultation fees of £95 for adults and £65 for children. Confirm the current fee when booking, as prices may change.'],
+      ['When will I know the cost of treatment?', 'Treatment costs depend on your individual needs. The practice says it will discuss a treatment plan and fee estimate after a consultation. Ask about costs and alternatives before deciding on treatment.'],
+      ['Where is the practice?', `Oxford Dental Centre is at ${practice.address}. Use the Get directions link on the Contact Us page for a map route.`],
+      ['Is parking or public transport information available?', `The practice website does not publish parking or public transport details. Call ${practice.phone} before your visit if you need current travel or access information.`],
+      ['What if I have an urgent dental problem?', `Call the practice during opening hours. For out-of-hours guidance, call ${practice.emergencyPhone} and follow the instructions provided. If you have difficulty breathing or swallowing, or rapidly spreading facial or neck swelling, seek emergency medical help.`],
+      ['Can I tell the practice if I feel nervous?', 'Yes. Let the team know when you contact them so you can discuss your concerns and ask what to expect before deciding on next steps.']
+    ]
   },
   '/contact-us': {
     title: 'Contact Oxford Dental Centre', description: 'Contact Oxford Dental Centre at 162 Banbury Road, Oxford OX2 7BT to enquire about dental appointments.',
     intro: 'We are here to help', body: 'Contact the practice to enquire about appointments, treatments or patient information.',
-    sections: [['Address', practice.address], ['Telephone', practice.phone], ['Email', practice.email], ['Opening hours', 'Monday to Friday: 09:00–17:00. Saturday and Sunday: Closed. Please contact the practice to confirm availability.']]
+    sections: [['Address', practice.address], ['Telephone', practice.phone], ['Email', practice.email], ['Opening hours', `${practice.openingHours}. ${practice.weekendHours}. Please contact the practice to confirm availability.`]]
   },
   ...Object.fromEntries(Object.entries(servicePages).map(([path, page]) => [path, {
     ...page,
