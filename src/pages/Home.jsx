@@ -17,12 +17,12 @@ export default function Home() {
 
 <section className="relative isolate min-h-[560px] overflow-hidden bg-[#102D4C] sm:min-h-[650px]">
   <div className="hero-parallax-layer absolute inset-x-0 -inset-y-[6%] -z-30">
-    <img
+    <picture className="block h-full w-full"><source srcSet="/images/hero-dental.webp" type="image/webp"/><img
       src="/images/hero-dental.jpg"
       alt="Modern dental clinic"
       decoding="async"
       className="hero-ken-burns h-full w-full scale-[1.02] object-cover object-center"
-    />
+    /></picture>
   </div>
 
   <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#123B66]/90 via-[#123B66]/65 to-[#123B66]/12" />

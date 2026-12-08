@@ -17,4 +17,4 @@ The service names follow the original practice website's navigation. Page descri
 
 ## Build for production
 
-Run `npm run build`. The build pre-renders each public route with its page-specific title, description, canonical URL, and structured data, then writes the production site to `dist/`. Vercel's clean URL setting serves each pre-rendered page at its existing extension-free route. The React app hydrates the pre-rendered HTML in the browser so navigation remains interactive.
+Run `npm run build`. The build creates responsive WebP copies of the dental photos, pre-renders each public route with its page-specific title, description, canonical URL, and structured data, then writes the production site to `dist/`. Vercel's clean URL setting serves each pre-rendered page at its existing extension-free route. The React app hydrates the pre-rendered HTML in the browser so navigation remains interactive.

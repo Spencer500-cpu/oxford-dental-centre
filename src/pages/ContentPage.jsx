@@ -34,15 +34,16 @@ export default function ContentPage() {
   const description = currentService
     ? `${currentService.desc} Contact Oxford Dental Centre in Oxford to discuss your options.`
     : page.description
+  const faqItems = pathname === '/faqs' ? page.sections : undefined
   return <>
-    <SEO title={`${page.title} | Oxford Dental Centre`} description={description} path={pathname}/>
+    <SEO title={`${page.title} | Oxford Dental Centre`} description={description} path={pathname} faqItems={faqItems}/>
     {currentService ? (
       <section className="photo-frame relative isolate min-h-[360px] overflow-hidden bg-[#123B66] sm:min-h-[420px]">
-        <img
+        <picture className="absolute inset-0 -z-20 h-full w-full"><source srcSet={currentService.image.replace(/\.jpe?g$/i, '.webp')} type="image/webp"/><img
           src={currentService.image}
           alt={`${currentService.title} at Oxford Dental Centre`}
-          className="photo-interactive absolute inset-0 -z-20 h-full w-full object-cover"
-        />
+          className="photo-interactive absolute inset-0 h-full w-full object-cover"
+        /></picture>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#123B66]/95 via-[#123B66]/82 to-[#123B66]/20" />
         <div data-scroll-reveal className="container-shell relative py-12 sm:py-20">
           <div className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold text-white/75 sm:text-xs"><Link to="/" className="hover:text-[#D4AF37]">Home</Link><ChevronRight size={13}/><Link to="/services" className="hover:text-[#D4AF37]">Services</Link><ChevronRight size={13}/><span className="break-words text-[#D4AF37]">{page.title}</span></div>
