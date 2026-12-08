@@ -11,6 +11,15 @@ export default function App() {
   const { pathname } = useLocation()
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    })
+  }, [pathname])
+
+  useEffect(() => {
     const revealElements = document.querySelectorAll('[data-scroll-reveal]')
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 

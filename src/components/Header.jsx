@@ -76,9 +76,12 @@ export default function Header() {
     >
       {/* MAIN HEADER */}
       <div
-        data-hidden={headerHidden}
-        className="site-header-content container-shell flex min-h-[78px] items-center justify-between gap-4 py-3 sm:min-h-[86px]"
+        className="container-shell flex min-h-[78px] items-center justify-between gap-4 py-3 sm:min-h-[86px]"
       >
+        <div
+          data-hidden={headerHidden}
+          className="site-header-content flex min-w-0 flex-1 items-center justify-between gap-4"
+        >
 
         {/* LOGO */}
         <Link
@@ -168,6 +171,7 @@ export default function Header() {
           <span>Book an appointment</span>
           <span aria-hidden="true">↗</span>
         </Link>
+        </div>
 
         {/* MOBILE HAMBURGER BUTTON */}
         <button
