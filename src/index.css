@@ -118,13 +118,14 @@ body {
   transform: none;
 }
 
-.site-header {
-  animation: header-drop 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition: transform 300ms ease;
+.site-header-content {
+  animation: header-drop 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 800ms ease;
 }
 
-.site-header[data-hidden='true'] {
-  transform: translateY(-100%);
+.site-header-content[data-hidden='true'] {
+  opacity: 0;
+  transform: translateY(-18px);
   pointer-events: none;
 }
 
@@ -137,7 +138,7 @@ body {
 @keyframes header-drop {
   from {
     opacity: 0;
-    transform: translateY(-16px);
+    transform: translateY(-28px);
   }
   to {
     opacity: 1;
@@ -201,8 +202,9 @@ body {
   .photo-interactive,
   .interactive-logo,
   .photo-card,
-  .site-header,
-  .hero-ken-burns {
+  .site-header-content,
+  .hero-ken-burns,
+  .footer-cta {
     transition: none;
     animation: none;
   }
@@ -217,6 +219,27 @@ body {
 .footer-heading {
   @apply font-serif text-[21px] font-semibold;
   color: #D4AF37;
+}
+
+.footer-link {
+  @apply inline-block transition-colors duration-200;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: #D4AF37;
+}
+
+.footer-link:focus-visible {
+  @apply rounded-sm outline outline-2 outline-offset-4 outline-[#D4AF37];
+}
+
+.footer-cta {
+  @apply inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-3 text-sm font-bold text-[#123B66] transition-all duration-200;
+}
+
+.footer-cta:hover {
+  @apply -translate-y-0.5 bg-white shadow-lg;
 }
 
 /* Mobile layout */

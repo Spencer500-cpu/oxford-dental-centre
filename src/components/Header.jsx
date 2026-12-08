@@ -32,7 +32,12 @@ export default function Header() {
       const currentScrollY = window.scrollY
       if (Math.abs(currentScrollY - previousScrollY) < 8) return
 
-      setHeaderHidden(currentScrollY > 80 && currentScrollY > previousScrollY)
+      const shouldHide = currentScrollY > 80 && currentScrollY > previousScrollY
+      setHeaderHidden(shouldHide)
+      if (shouldHide) {
+        setMobileOpen(false)
+        setServicesOpen(false)
+      }
       previousScrollY = currentScrollY
     }
 
@@ -67,11 +72,13 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      data-hidden={headerHidden}
-      className="site-header sticky top-0 z-50 border-b border-[#123B66]/10 bg-[#F7F3EA]/95 backdrop-blur-xl"
+      className="sticky top-0 z-50 border-b border-[#123B66]/10 bg-[#F7F3EA]/95 backdrop-blur-xl"
     >
       {/* MAIN HEADER */}
-      <div className="container-shell flex min-h-[78px] items-center justify-between gap-4 py-3 sm:min-h-[86px]">
+      <div
+        data-hidden={headerHidden}
+        className="site-header-content container-shell flex min-h-[78px] items-center justify-between gap-4 py-3 sm:min-h-[86px]"
+      >
 
         {/* LOGO */}
         <Link
