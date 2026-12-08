@@ -32,10 +32,14 @@ export default function Header() {
       const currentScrollY = window.scrollY
       if (Math.abs(currentScrollY - previousScrollY) < 8) return
 
+      if (mobileOpen) {
+        previousScrollY = currentScrollY
+        return
+      }
+
       const shouldHide = currentScrollY > 80 && currentScrollY > previousScrollY
       setHeaderHidden(shouldHide)
       if (shouldHide) {
-        setMobileOpen(false)
         setServicesOpen(false)
       }
       previousScrollY = currentScrollY
@@ -43,7 +47,7 @@ export default function Header() {
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [mobileOpen])
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -180,7 +184,9 @@ export default function Header() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           onClick={() => {
-            setMobileOpen(v => !v)
+            const willOpen = !mobileOpen
+            setMobileOpen(willOpen)
+            if (willOpen) setHeaderHidden(false)
             setServicesOpen(false)
           }}
           className="ml-auto flex h-12 w-12 min-h-12 min-w-12 shrink-0 items-center justify-center rounded-full border border-[#123B66]/10 bg-[#123B66] text-white shadow-md transition-colors hover:bg-[#D4AF37] hover:text-[#123B66] focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:ring-offset-2 lg:hidden"
