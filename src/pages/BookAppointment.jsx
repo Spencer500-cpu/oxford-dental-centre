@@ -58,7 +58,7 @@ export default function BookAppointment() {
       />
       <section className="bg-cream py-12 sm:py-16">
         <div className="container-shell">
-          <div className="mx-auto max-w-3xl">
+          <div data-scroll-reveal className="mx-auto max-w-3xl">
             <p className="eyebrow">OXFORD DENTAL CENTRE</p>
             <h1 className="mt-3 font-display text-3xl leading-tight text-forest sm:text-5xl">
               Request an appointment

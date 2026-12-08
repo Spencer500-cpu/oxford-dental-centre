@@ -15,6 +15,7 @@ const nav = [
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const [headerHidden, setHeaderHidden] = useState(false)
   const headerRef = useRef(null)
 
   const closeMenus = () => {
@@ -23,6 +24,21 @@ export default function Header() {
   }
 
   const phoneNumber = practice.phone.replaceAll(' ', '')
+
+  useEffect(() => {
+    let previousScrollY = window.scrollY
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+      if (Math.abs(currentScrollY - previousScrollY) < 8) return
+
+      setHeaderHidden(currentScrollY > 80 && currentScrollY > previousScrollY)
+      previousScrollY = currentScrollY
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -51,7 +67,8 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-[#123B66]/10 bg-[#F7F3EA]/95 backdrop-blur-xl"
+      data-hidden={headerHidden}
+      className="site-header sticky top-0 z-50 border-b border-[#123B66]/10 bg-[#F7F3EA]/95 backdrop-blur-xl"
     >
       {/* MAIN HEADER */}
       <div className="container-shell flex min-h-[78px] items-center justify-between gap-4 py-3 sm:min-h-[86px]">

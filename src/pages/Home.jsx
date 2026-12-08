@@ -15,18 +15,20 @@ export default function Home() {
   return <>
     <SEO title="Oxford Dental Centre | Dentist in Oxford" description="Looking for a dentist in Oxford? Oxford Dental Centre offers personalised general, restorative and cosmetic dental care. Contact the practice to enquire."/>
 
-<section className="photo-frame relative isolate min-h-[560px] overflow-hidden bg-[#102D4C] sm:min-h-[650px]">
-  <img
-    src="/images/hero-dental.jpg"
-    alt="Modern dental clinic"
-    className="photo-interactive absolute inset-0 -z-30 h-full w-full scale-[1.02] object-cover object-center"
-  />
+<section className="relative isolate min-h-[560px] overflow-hidden bg-[#102D4C] sm:min-h-[650px]">
+  <div className="hero-parallax-layer absolute inset-x-0 -inset-y-[6%] -z-30">
+    <img
+      src="/images/hero-dental.jpg"
+      alt="Modern dental clinic"
+      className="hero-ken-burns h-full w-full scale-[1.02] object-cover object-center"
+    />
+  </div>
 
   <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#123B66]/90 via-[#123B66]/65 to-[#123B66]/12" />
   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#123B66]/45 via-transparent to-[#123B66]/10" />
 
   <div className="container-shell flex min-h-[560px] items-center py-12 sm:min-h-[650px] sm:py-16 lg:py-20">
-    <div className="relative z-10 max-w-[620px] text-white">
+    <div data-scroll-reveal className="relative z-10 max-w-[620px] text-white">
       <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37] sm:mb-5 sm:text-sm sm:tracking-[0.25em]">
         WELCOME TO OXFORD DENTAL CENTRE
       </p>
@@ -86,13 +88,13 @@ export default function Home() {
   </div>
 </section>
 
-    <section className="section-pad"><div className="container-shell grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
+    <section className="section-pad"><div data-scroll-reveal className="container-shell grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
       <div><p className="eyebrow">WELCOME TO OUR PRACTICE</p><h2 className="section-title">Confident smiles, thoughtful dentistry.</h2></div>
       <div><p className="text-base leading-8 text-slate-600">At Oxford Dental Centre, we are committed to high-quality dental care in a comfortable and welcoming environment. Our services include routine check-ups, dental implants, white fillings, teeth whitening, composite bonding and wisdom teeth extractions.</p><Link to="/about-us" className="text-link mt-5">Discover Oxford Dental Centre <ArrowRight size={16}/></Link></div>
     </div></section>
     <section className="section-pad bg-mint/60">
       <div className="container-shell">
-        <div className="mx-auto max-w-2xl text-center">
+        <div data-scroll-reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">OUR DENTAL SERVICES</p>
           <h2 className="section-title">Care for every stage of your smile</h2>
           <p className="mt-4 leading-7 text-slate-600">Explore our services and find out how we can help you make informed decisions about your dental health.</p>
@@ -102,7 +104,7 @@ export default function Home() {
             <ServiceCard key={service.path} service={service} />
           ))}
         </div>
-        <div className="mt-8 text-center">
+        <div data-scroll-reveal className="mt-8 text-center">
           <Link to="/services" className="btn-primary">
             View all {services.length} dental services <ArrowRight size={16} />
           </Link>
@@ -110,7 +112,7 @@ export default function Home() {
       </div>
     </section>
     <section className="section-pad">
-      <div className="container-shell grid items-center gap-10 lg:grid-cols-[1fr_.85fr]">
+      <div data-scroll-reveal className="container-shell grid items-center gap-10 lg:grid-cols-[1fr_.85fr]">
         <div>
           <p className="eyebrow">MEET YOUR DENTAL TEAM</p>
           <h2 className="section-title">Care from a named, registered dentist.</h2>
@@ -137,9 +139,9 @@ export default function Home() {
         </div>
       </div>
     </section>
-    <section className="bg-forest py-16 text-white"><div className="container-shell flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#a9d4c8]">YOUR NEXT STEP</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Talk to us about your dental care.</h2><p className="mt-3 text-white/70">Contact Oxford Dental Centre to enquire about an appointment.</p></div><Link to="/contact-us" className="btn-light">Contact the practice <ArrowRight size={17}/></Link></div></section>
+    <section className="bg-forest py-16 text-white"><div data-scroll-reveal className="container-shell flex flex-col items-start justify-between gap-7 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#a9d4c8]">YOUR NEXT STEP</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Talk to us about your dental care.</h2><p className="mt-3 text-white/70">Contact Oxford Dental Centre to enquire about an appointment.</p></div><Link to="/contact-us" className="btn-light">Contact the practice <ArrowRight size={17}/></Link></div></section>
     <section className="section-pad">
-      <div className="container-shell text-center">
+      <div data-scroll-reveal className="container-shell text-center">
         <p className="eyebrow">PROUDLY ASSOCIATED WITH</p>
         <ul aria-label="Professional associations" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-8 sm:gap-x-8">
           <li>
