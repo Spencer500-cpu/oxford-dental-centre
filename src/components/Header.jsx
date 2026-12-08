@@ -48,8 +48,17 @@ export default function Header() {
           onClick={closeMenus}
           className="flex min-w-0 shrink items-center gap-2 sm:gap-3"
         >
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#123B66] font-display text-xl text-[#D4AF37] sm:h-12 sm:w-12 sm:text-2xl">
-            O
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#123B66] sm:h-12 sm:w-12">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 64 64"
+              className="h-6 w-6 sm:h-7 sm:w-7"
+            >
+              <path
+                d="M17 17c5-5 12-2 15 1 3-3 10-6 15-1 7 7-1 17-4 25-2 5-4 9-8 9-3 0-3-7-5-7s-2 7-5 7c-4 0-6-4-8-9-3-8-11-18-4-25Z"
+                fill="#D4AF37"
+              />
+            </svg>
           </span>
 
           <span className="min-w-0 leading-tight">
