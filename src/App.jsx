@@ -43,7 +43,8 @@ export default function App() {
 
   return <div className="min-h-screen bg-white">
     <Header/>
-    <main><Routes>
+    <a className="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content" tabIndex="-1"><Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/services" element={<Services/>}/>
       <Route path="/book-appointment" element={<BookAppointment/>}/>

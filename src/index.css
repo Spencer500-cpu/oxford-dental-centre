@@ -17,6 +17,14 @@ body {
   background-color: #F3EFE5;
 }
 
+.skip-link {
+  @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-[#123B66] px-4 py-3 font-semibold text-white shadow-lg transition-transform duration-200;
+}
+
+.skip-link:focus {
+  @apply translate-y-0 outline outline-2 outline-offset-2 outline-[#D4AF37];
+}
+
 /* Main page container */
 .container-shell {
   @apply mx-auto w-[calc(100%-40px)] max-w-[1160px];

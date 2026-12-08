@@ -39,6 +39,7 @@ export default function SEO({ title, description, path = '/', robots = 'index,fo
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
+    {path === '/' && <link rel="preload" as="image" href={image} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={practice.name} />
     <meta property="og:locale" content="en_GB" />

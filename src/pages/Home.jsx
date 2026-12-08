@@ -20,6 +20,7 @@ export default function Home() {
     <img
       src="/images/hero-dental.jpg"
       alt="Modern dental clinic"
+      decoding="async"
       className="hero-ken-burns h-full w-full scale-[1.02] object-cover object-center"
     />
   </div>

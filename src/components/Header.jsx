@@ -84,6 +84,7 @@ export default function Header() {
       >
         <div
           data-hidden={headerHidden}
+          inert={headerHidden ? '' : undefined}
           className="site-header-content flex min-w-0 flex-1 items-center justify-between gap-4"
         >
 
