@@ -7,14 +7,14 @@ import { practice, services } from '../data'
 export default function Services() {
   return <>
     <SEO title="Dental Services in Oxford | Oxford Dental Centre" description="Explore dental services at Oxford Dental Centre in Oxford, including general dentistry, cosmetic treatments, dentures, crowns, bridges, root canal treatment and dental implants." path="/services"/>
-    <section className="bg-cream py-16 sm:py-20">
+    <section className="bg-cream py-12 sm:py-20">
       <div className="container-shell">
         <p className="eyebrow">OXFORD DENTAL CENTRE · OUR SERVICES</p>
         <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight text-forest sm:text-5xl">Complete dental care for every smile</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Explore the dental services listed by Oxford Dental Centre. Each patient's needs are different, so a consultation is the best way to discuss your concerns, suitable options and costs.</p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link to="/contact-us" className="btn-primary">Enquire about an appointment <ArrowRight size={17}/></Link>
-          <a href={`tel:${practice.phone.replaceAll(' ', '')}`} className="btn-secondary"><Phone size={16}/> Call the practice</a>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <Link to="/book-appointment" className="btn-primary w-full sm:w-auto">Enquire about an appointment <ArrowRight size={17}/></Link>
+          <a href={`tel:${practice.phone.replaceAll(' ', '')}`} className="btn-secondary w-full sm:w-auto"><Phone size={16}/> Call the practice</a>
         </div>
       </div>
     </section>

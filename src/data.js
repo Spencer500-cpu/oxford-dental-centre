@@ -4,27 +4,32 @@ export const practice = {
   phone: '+44 1865 493372',
   emergencyPhone: '+44 7985 716665',
   email: 'info@oxforddentalcentre.co.uk',
+  openingHours: 'Monday–Friday, 09:00–17:00',
+  weekendHours: 'Saturday and Sunday: Closed',
 }
+
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(practice.address)}`
+export const gdcRegisterUrl = 'https://olr.gdc-uk.org/SearchRegister'
 
 // Service names follow the navigation shown on the original Oxford Dental Centre website.
 // Descriptions below are newly written patient information, not quotations from the practice.
 export const services = [
-  { title: 'Dental Emergencies', path: '/dental-emergencies', desc: 'Guidance on getting in touch when you have sudden dental pain, damage or swelling.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'General Dentistry', path: '/general-dentistry', desc: 'Routine and restorative dental care to help you look after your teeth and gums.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Cosmetic Treatments', path: '/cosmetic-treatments', desc: 'Discuss options to improve the appearance of your smile with a dental professional.', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Dentures', path: '/dentures', desc: 'Explore removable tooth-replacement options and how fit and comfort are assessed.', image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Dental Crowns', path: '/dental-crowns', desc: 'Learn how a crown may help restore and protect a weakened or damaged tooth.', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Dental Bridges', path: '/dental-bridges', desc: 'Information about fixed options that can replace one or more missing teeth.', image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Oral Hygiene & Bad Breath', path: '/oral-hygiene-bad-breath', desc: 'Practical advice about daily oral care, gum health and persistent bad breath.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Root Canal Treatment', path: '/root-canal-treatment', desc: 'Understand why root canal treatment may be recommended and what assessment involves.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Orthodontic Treatment', path: '/orthodontic-treatment', desc: 'Discuss options for improving tooth alignment and your bite.', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Dental Implants', path: '/dental-implants', desc: 'Explore implant consultations as one possible option for replacing missing teeth.', image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Oral & Teeth Extractions', path: '/oral-teeth-extractions', desc: 'Information about dental assessments when a tooth may need to be removed.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Wisdom Teeth Removal', path: '/wisdom-teeth-removal', desc: 'Learn about wisdom tooth assessment, possible removal and aftercare discussions.', image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Nervous Patients Welcome', path: '/nervous-patients', desc: 'Find out how to talk to the practice about dental anxiety and your concerns.', image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85' },
+  { title: 'Dental Emergencies', path: '/dental-emergencies', desc: 'Guidance on getting in touch when you have sudden dental pain, damage or swelling.', image: '/images/service-dental-emergencies.jpg' },
+  { title: 'General Dentistry', path: '/general-dentistry', desc: 'Routine and restorative dental care to help you look after your teeth and gums.', image: '/images/service-general-dentistry.jpg' },
+  { title: 'Cosmetic Treatments', path: '/cosmetic-treatments', desc: 'Discuss options to improve the appearance of your smile with a dental professional.', image: '/images/service-cosmetic-treatments.jpg' },
+  { title: 'Dentures', path: '/dentures', desc: 'Explore removable tooth-replacement options and how fit and comfort are assessed.', image: '/images/service-dentures.jpg' },
+  { title: 'Dental Crowns', path: '/dental-crowns', desc: 'Learn how a crown may help restore and protect a weakened or damaged tooth.', image: '/images/service-dental-crowns.jpg' },
+  { title: 'Dental Bridges', path: '/dental-bridges', desc: 'Information about fixed options that can replace one or more missing teeth.', image: '/images/service-dental-bridges.jpg' },
+  { title: 'Oral Hygiene & Bad Breath', path: '/oral-hygiene-bad-breath', desc: 'Practical advice about daily oral care, gum health and persistent bad breath.', image: '/images/service-oral-hygiene.jpg' },
+  { title: 'Root Canal Treatment', path: '/root-canal-treatment', desc: 'Understand why root canal treatment may be recommended and what assessment involves.', image: '/images/service-root-canal.jpg' },
+  { title: 'Orthodontic Treatment', path: '/orthodontic-treatment', desc: 'Discuss options for improving tooth alignment and your bite.', image: '/images/service-orthodontic.jpg' },
+  { title: 'Dental Implants', path: '/dental-implants', desc: 'Explore implant consultations as one possible option for replacing missing teeth.', image: '/images/service-dental-implants.jpg' },
+  { title: 'Oral & Teeth Extractions', path: '/oral-teeth-extractions', desc: 'Information about dental assessments when a tooth may need to be removed.', image: '/images/service-extractions.jpg' },
+  { title: 'Wisdom Teeth Removal', path: '/wisdom-teeth-removal', desc: 'Learn about wisdom tooth assessment, possible removal and aftercare discussions.', image: '/images/service-wisdom-teeth.jpg' },
+  { title: 'Nervous Patients Welcome', path: '/nervous-patients', desc: 'Find out how to talk to the practice about dental anxiety and your concerns.', image: '/images/service-nervous-patients.jpg' },
   // These treatments are also mentioned on the practice homepage and remain directly accessible.
-  { title: 'Teeth Whitening', path: '/teeth-whitening', desc: 'Discuss professional whitening options and whether they are suitable for your teeth.', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85' },
-  { title: 'Composite Bonding', path: '/composite-bonding', desc: 'Explore tooth-coloured composite bonding for selected cosmetic concerns.', image: 'https://images.unsplash.com/photo-1606811971598-6d5c6b7e7c1f?auto=format&fit=crop&w=900&q=85' },
+  { title: 'Teeth Whitening', path: '/teeth-whitening', desc: 'Discuss professional whitening options and whether they are suitable for your teeth.', image: '/images/service-teeth-whitening.jpg' },
+  { title: 'Composite Bonding', path: '/composite-bonding', desc: 'Explore tooth-coloured composite bonding for selected cosmetic concerns.', image: '/images/service-composite-bonding.jpg' },
 ]
 
 const servicePages = {
@@ -110,12 +115,41 @@ export const pageContent = {
     title: 'About Oxford Dental Centre', description: 'Learn about Oxford Dental Centre, our approach to personalised dental care and principal dentist Dr Leonard Bowora.',
     intro: 'Personalised dental care in a welcoming environment',
     body: 'Oxford Dental Centre describes itself as a family dental clinic in Oxford, established in 2004, with a focus on personalised care and continuity.',
-    sections: [['Meet the principal dentist', 'The practice website identifies Dr Leonard Bowora as principal dentist. His published qualifications include MSc (Oral Surgery), BChD, DCR(T), PDD (US) and postgraduate training in implantology. GDC number: 75199.'], ['Our approach', 'The practice describes an approach centred on tailoring care to individual needs and helping patients understand their treatment options.']]
+    sections: [
+      ['Meet the principal dentist', 'The practice identifies Dr Leonard Bowora as its principal dentist and dental surgeon. His published qualifications include MSc (Oral Surgery), BChD, DCR(T), PDD (US) and a Diploma in Implantology from Lille, France. His published GDC registration number is 75199.'],
+      ['Professional associations', 'The practice profile lists Dr Bowora as an Associate Fellow of the American Academy of Implant Dentistry (AAID).'],
+      ['Our approach', 'The practice describes an approach centred on tailoring care to individual needs and helping patients understand their treatment options.']
+    ]
+  },
+  '/fees-and-finance': {
+    title: 'Dental Fees and Finance', description: 'Read Oxford Dental Centre’s published consultation fees and how individual treatment estimates are discussed.',
+    intro: 'Clear information about fees',
+    body: 'Oxford Dental Centre publishes typical consultation fees and explains that treatment costs depend on individual needs. Contact the practice to confirm current fees before arranging care.',
+    sections: [
+      ['Consultation fees', 'The practice website lists typical consultation fees of £95 for adults and £65 for children. Please confirm the current fee with the practice when arranging your appointment, as prices may change.'],
+      ['Treatment estimates', 'Treatment costs depend on the complexity of your individual needs. The practice says it provides a treatment plan and fee estimate after your consultation, so you can discuss the proposed care and costs before deciding.'],
+      ['Payment and finance options', 'The practice website does not publish specific payment plans or finance terms. Contact the practice to ask which payment methods or finance options, if any, are currently available.']
+    ]
+  },
+  '/faqs': {
+    title: 'Patient FAQs', description: 'Answers to common questions about appointments, fees, opening hours and visiting Oxford Dental Centre.',
+    intro: 'Questions before your visit',
+    body: 'Find practical information about contacting the practice, consultation fees and what to expect. For advice about your own dental health, contact a dental professional.',
+    sections: [
+      ['How do I arrange an appointment?', `Call the practice on ${practice.phone} during opening hours. You can also use the appointment request form, which prepares an email for you to review and send. A request is not a confirmed booking; the practice will need to confirm availability.`],
+      ['What are the opening hours?', `${practice.openingHours}. ${practice.weekendHours}`],
+      ['How much is a consultation?', 'The practice website lists typical consultation fees of £95 for adults and £65 for children. Confirm the current fee when booking, as prices may change.'],
+      ['When will I know the cost of treatment?', 'Treatment costs depend on your individual needs. The practice says it will discuss a treatment plan and fee estimate after a consultation. Ask about costs and alternatives before deciding on treatment.'],
+      ['Where is the practice?', `Oxford Dental Centre is at ${practice.address}. Use the Get directions link on the Contact Us page for a map route.`],
+      ['Is parking or public transport information available?', `The practice website does not publish parking or public transport details. Call ${practice.phone} before your visit if you need current travel or access information.`],
+      ['What if I have an urgent dental problem?', `Call the practice during opening hours. For out-of-hours guidance, call ${practice.emergencyPhone} and follow the instructions provided. If you have difficulty breathing or swallowing, or rapidly spreading facial or neck swelling, seek emergency medical help.`],
+      ['Can I tell the practice if I feel nervous?', 'Yes. Let the team know when you contact them so you can discuss your concerns and ask what to expect before deciding on next steps.']
+    ]
   },
   '/contact-us': {
     title: 'Contact Oxford Dental Centre', description: 'Contact Oxford Dental Centre at 162 Banbury Road, Oxford OX2 7BT to enquire about dental appointments.',
     intro: 'We are here to help', body: 'Contact the practice to enquire about appointments, treatments or patient information.',
-    sections: [['Address', practice.address], ['Telephone', practice.phone], ['Email', practice.email], ['Opening hours', 'Monday to Friday: 09:00–17:00. Saturday and Sunday: Closed. Please contact the practice to confirm availability.']]
+    sections: [['Address', practice.address], ['Telephone', practice.phone], ['Email', practice.email], ['Opening hours', `${practice.openingHours}. ${practice.weekendHours}. Please contact the practice to confirm availability.`]]
   },
   ...Object.fromEntries(Object.entries(servicePages).map(([path, page]) => [path, {
     ...page,
