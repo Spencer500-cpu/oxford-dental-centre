@@ -32,11 +32,11 @@ export default function ContentPage() {
   return <>
     <SEO title={`${page.title} | Oxford Dental Centre`} description={description} path={pathname}/>
     {currentService ? (
-      <section className="relative isolate min-h-[360px] overflow-hidden bg-[#123B66] sm:min-h-[420px]">
+      <section className="photo-frame relative isolate min-h-[360px] overflow-hidden bg-[#123B66] sm:min-h-[420px]">
         <img
           src={currentService.image}
           alt={`${currentService.title} at Oxford Dental Centre`}
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          className="photo-interactive absolute inset-0 -z-20 h-full w-full object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#123B66]/95 via-[#123B66]/82 to-[#123B66]/20" />
         <div className="container-shell relative py-12 sm:py-20">

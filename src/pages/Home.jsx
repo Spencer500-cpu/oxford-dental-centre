@@ -15,11 +15,11 @@ export default function Home() {
   return <>
     <SEO title="Oxford Dental Centre | Dentist in Oxford" description="Looking for a dentist in Oxford? Oxford Dental Centre offers personalised general, restorative and cosmetic dental care. Contact the practice to enquire."/>
 
-<section className="relative isolate min-h-[560px] overflow-hidden bg-[#102D4C] sm:min-h-[650px]">
+<section className="photo-frame relative isolate min-h-[560px] overflow-hidden bg-[#102D4C] sm:min-h-[650px]">
   <img
     src="/images/hero-dental.jpg"
     alt="Modern dental clinic"
-    className="absolute inset-0 -z-30 h-full w-full scale-[1.02] object-cover object-center"
+    className="photo-interactive absolute inset-0 -z-30 h-full w-full scale-[1.02] object-cover object-center"
   />
 
   <div className="absolute inset-0 -z-20 bg-gradient-to-r from-[#123B66]/90 via-[#123B66]/65 to-[#123B66]/12" />
@@ -148,7 +148,7 @@ export default function Home() {
               alt="Invisalign Provider"
               loading="lazy"
               decoding="async"
-              className="h-16 w-[132px] object-contain sm:h-20 sm:w-44 md:w-48"
+              className="interactive-logo h-16 w-[132px] object-contain sm:h-20 sm:w-44 md:w-48"
             />
           </li>
           <li>
@@ -157,7 +157,7 @@ export default function Home() {
               alt="American Academy of Implant Dentistry (AAID)"
               loading="lazy"
               decoding="async"
-              className="h-16 w-[132px] object-contain sm:h-20 sm:w-44 md:w-48"
+              className="interactive-logo h-16 w-[132px] object-contain sm:h-20 sm:w-44 md:w-48"
             />
           </li>
           <li>
@@ -166,7 +166,7 @@ export default function Home() {
               alt="Smilelign"
               loading="lazy"
               decoding="async"
-              className="h-16 w-[132px] object-contain sm:h-20 sm:w-44 md:w-48"
+              className="interactive-logo h-16 w-[132px] object-contain sm:h-20 sm:w-44 md:w-48"
             />
           </li>
         </ul>
