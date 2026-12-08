@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowRight, Phone, ChevronRight } from 'lucide-react'
+import { ArrowRight, Phone, ChevronLeft, ChevronRight } from 'lucide-react'
 import SEO from '../components/SEO'
 import { directionsUrl, gdcRegisterUrl, pageContent, practice, services } from '../data'
 
@@ -26,6 +26,11 @@ export default function ContentPage() {
   }
 
   const currentService = services.find(service => service.path === pathname)
+  const currentServiceIndex = services.findIndex(service => service.path === pathname)
+  const previousService = currentServiceIndex > 0 ? services[currentServiceIndex - 1] : null
+  const nextService = currentServiceIndex >= 0 && currentServiceIndex < services.length - 1
+    ? services[currentServiceIndex + 1]
+    : null
   const description = currentService
     ? `${currentService.desc} Contact Oxford Dental Centre in Oxford to discuss your options.`
     : page.description
@@ -62,6 +67,20 @@ export default function ContentPage() {
       </aside>
       <div className="space-y-8 sm:space-y-10">{page.sections.map(([heading, body]) => <article data-scroll-reveal key={heading} className="border-b border-slate-200 pb-8 last:border-0"><h2 className="font-display text-2xl text-forest">{heading}</h2><p className="mt-4 leading-7 text-slate-600 sm:leading-8">{body}</p>{pathname === '/about-us' && heading === 'Meet the principal dentist' && <a href={gdcRegisterUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-bold text-teal underline underline-offset-4">Search the GDC register</a>}</article>)}
         {currentService && <div className="rounded-2xl bg-cream p-6 sm:p-8"><p className="text-sm leading-7 text-slate-600">This page provides general information to help you prepare for a conversation with your dentist. It is not a diagnosis or a personalised treatment recommendation. Your dentist will assess your circumstances and explain appropriate options, risks and costs.</p><Link to="/book-appointment" className="mt-5 inline-flex items-center gap-2 font-bold text-teal">Request an appointment <ArrowRight size={16}/></Link></div>}
+        {currentService && <nav data-scroll-reveal aria-label="Browse dental services" className="grid gap-3 border-t border-slate-200 pt-6 sm:grid-cols-2">
+          {previousService ? (
+            <Link to={previousService.path} className="group flex min-h-20 items-center gap-3 rounded-2xl border border-slate-200 px-4 py-4 transition hover:-translate-y-0.5 hover:border-[#D4AF37] hover:shadow-md sm:px-6">
+              <ChevronLeft size={20} className="shrink-0 text-teal transition-transform group-hover:-translate-x-1"/>
+              <span><span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Previous service</span><span className="mt-1 block font-bold text-forest">{previousService.title}</span></span>
+            </Link>
+          ) : <span aria-hidden="true" />}
+          {nextService && (
+            <Link to={nextService.path} className="group flex min-h-20 items-center justify-end gap-3 rounded-2xl border border-slate-200 px-4 py-4 text-right transition hover:-translate-y-0.5 hover:border-[#D4AF37] hover:shadow-md sm:px-6">
+              <span><span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Next service</span><span className="mt-1 block font-bold text-forest">{nextService.title}</span></span>
+              <ChevronRight size={20} className="shrink-0 text-teal transition-transform group-hover:translate-x-1"/>
+            </Link>
+          )}
+        </nav>}
         {pathname === '/contact-us' && <div className="overflow-hidden rounded-2xl border border-slate-200"><iframe title="Map showing Oxford Dental Centre" src="https://www.google.com/maps?q=162%20Banbury%20Road%2C%20Oxford%20OX2%207BT&output=embed" width="100%" height="340" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/></div>}
       </div>
     </div></section>
